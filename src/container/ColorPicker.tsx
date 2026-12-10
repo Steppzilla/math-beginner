@@ -1,7 +1,6 @@
 import ColorPickerItem from "../components/ColorPickerItem";
 import {allColors} from "../staticfunctions/allColors";
 import React, {useState} from "react";
-import ColorPaletteService from "../service/ColorPaletteService";
 
 export default function ColorPicker(
     props: {

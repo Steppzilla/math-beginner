@@ -23,7 +23,7 @@ export default function Home() {
 
     const { myColors, changeColor } = ColorPaletteService();
 
-    const [format, setFormat] = useState<boolean>(true);
+    const format =true;
     const [showPrintMenu, setShowPrintMenu] = useState(false);
 
     const handleReset = () => {
