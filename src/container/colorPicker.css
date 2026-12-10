@@ -1,37 +1,192 @@
+
+/* =========================
+   Zwei Malflächen
+========================= */
+
+.colorSlots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.colorSlot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 8px;
+    background: white;
+    border: 2px solid #e0e5f4;
+    border-radius: 12px;
+}
+
+.colorSlot.active {
+    border-color: #748ad8;
+    box-shadow: 0 0 0 2px rgba(116, 138, 216, 0.15);
+}
+
+.colorSlotLabel {
+    font-size: 14px;
+    font-weight: bold;
+    color: #536bb5;
+}
+
+/* Farbfelder */
+
+.colorField {
+    width: 62px;
+    height: 62px;
+    padding: 0;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+.colorField:hover {
+    transform: scale(1.08);
+}
+
+/* Bearbeiten-Button */
+
+.colorEditButton {
+    width: 100%;
+    padding: 8px 5px;
+    border: 1px solid #d5dcf0;
+    border-radius: 7px;
+    background: #f3f5ff;
+    color: #536bb5;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* =========================
+   Popup
+========================= */
+
+.colorPickerOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(20, 30, 55, 0.45);
+}
+
 .colorPickerContainer {
-    opacity: 0.9;
-    position: absolute;
-    margin-left: 25vw;
-    width: 50vw;
-    max-width: 100vw;
-    background-color:grey;
-    border:2px black solid;
+    width: 100%;
+    max-height: 85dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 18px 16px 30px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Popup-Kopfzeile */
+
+.colorPickerPopupHeader {
     display: flex;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e5e9f4;
 }
 
-.colorPickerContainer > button {
-    width: 10vw;
-    height: 10vw;
-    padding: 0;
-    border:none;
-}
-
-.colorPicker {
-    width: 95vw;
+.colorPickerPopupHeader > div {
     display: flex;
-    flex-wrap: wrap;
-    margin: 10px auto 0 auto;
-    box-shadow: 0 0 4px 4px #5b5b5b;
-    border-radius: 55px;
-    overflow: hidden;
-    padding:0;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.colorPicker > button {
-    width: 50%;
-    height: 51px;
-    margin: 0;
-    padding: 0;
-    border:none;
+.colorPickerPopupHeader strong {
+    color: #435b9e;
+    font-size: 19px;
+}
+
+.colorPickerPopupHeader span {
+    color: #858da3;
+    font-size: 13px;
+}
+
+.colorPickerClose {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #eff0ff;
+    color: #536bb5;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* =========================
+   Flexible Farbpalette
+========================= */
+
+.colorPaletteGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.paletteColor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.paletteColor .colorField {
+    width: min(100%, 54px);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* =========================
+   Responsive Anpassungen
+========================= */
+
+@media screen and (max-width: 400px) {
+    .colorSlots {
+        gap: 8px;
+    }
+
+    .colorSlot {
+        padding: 10px 5px;
+    }
+
+    .colorSlotLabel {
+        font-size: 12px;
+    }
+
+    .colorSlot .colorField {
+        width: 48px;
+        height: 48px;
+    }
+
+    .colorEditButton {
+        font-size: 11px;
+    }
+}
+
+@media screen and (min-width: 700px) {
+    .colorPickerContainer {
+        max-width: 700px;
+        margin: auto auto 20px;
+        border-radius: 18px;
+    }
+
+    .colorPickerOverlay {
+        align-items: center;
+    }
+
+    .colorPaletteGrid {
+        grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    }
 }

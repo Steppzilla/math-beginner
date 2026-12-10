@@ -1,18 +1,15 @@
-import {loadColors, saveColors} from "./localStorageService";
 import {useState} from "react";
+import {allColors} from "../staticfunctions/allColors";
 
-export default function ColorPaletteService(){
-    const [myColors, setMyColors] = useState<string[]>(loadColors());
+export default function ColorPaletteService() {
 
-    const addMyColor = (color: string) => {
-        setMyColors( [...myColors, color]);
-        saveColors([...myColors, color]);
+    const [myColors, setMyColors] = useState<string[]>([allColors[0],allColors[9]]);
+
+    const changeColor = (color: string, index: number) => {
+        var newColors = [...myColors];
+        newColors[index] = color;
+        setMyColors(newColors);
     }
 
-    const deleteMyColors = () => {
-        setMyColors([]);
-        saveColors([]);
-    }
-
-    return {myColors, addMyColor, deleteMyColors};
+    return {myColors, changeColor};
 }

@@ -1,3 +1,4 @@
+
 .menu.buttonRow {
     color: white;
     width: 100%;
@@ -42,16 +43,6 @@
     margin-bottom: 10px;
 }
 
-.numberTableRow:nth-child(2n) {
-    align-content: flex-start;
-    padding-left: 15px;
-}
-
-.numberTableRow:nth-child(2n-1) {
-    align-content: flex-end;
-    padding-right: 15px;
-}
-
 .numberTableRow:nth-child(13) {
     margin-bottom: 10px;
 }
@@ -71,9 +62,10 @@
     text-shadow: 1px 1px #696969;
 }
 
+
 .numberBox {
     box-shadow: 0 0 2px 1px black;
-    margin:1px;
+    margin: 1px;
     background-color: transparent;
     height: 6vw;
     max-height: 55px;
@@ -94,24 +86,56 @@
     margin-right: auto;
 }
 
-.buttonRow, .buttonRowBottom {
-    display: flex;
+/* Untere Aktionsleiste */
+
+.buttonRowBottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 12px;
     width: 90vw;
-    margin: 0 auto 0 auto;
+    max-width: 730px;
+    margin: 10px auto 15px;
 }
 
-.buttonRow > button, .buttonRowBottom > button {
-    width: 50%;
-    background-color: transparent;
-    border-radius: 3px;
-    padding: 5px;
-    border: none;
-    box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.29);
-    margin: 5px;
+.bottomActionItem {
+    position: relative;
+    min-width: 0;
+    width: 100%;
 }
 
-.buttonRowBottom > button {
-    margin: 0 auto 0 auto;
+.bottomActionItem .numberPicker {
+    width: 100%;
+    height: 100%;
+}
+
+.bottomActionItem .numberPickerToggle {
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.buttonRowBottom > .deleteButton {
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+@media screen and (max-width: 400px) {
+    .buttonRowBottom {
+        width: 94vw;
+        gap: 7px;
+    }
+
+    .buttonRowBottom .deleteButton,
+    .bottomActionItem .numberPickerToggle {
+        font-size: 12px;
+        padding: 8px 5px;
+    }
 }
 
 @media screen and (max-width: 4500px) {
@@ -131,3 +155,330 @@
         font-size: 8px;
     }
 }
+
+/* Druckmenü */
+
+
+/* Auswahl- und Druckleiste */
+
+.actionBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    width: 90vw;
+    margin: 15px auto;
+}
+
+.actionContainer {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Gemeinsame Gestaltung der Hauptbuttons */
+
+.actionMainButton,
+.numberPickerToggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #c5cce8;
+    border-radius: 8px;
+    background-color: #eff0ff;
+    color: #536bb5;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Nummernauswahl */
+
+.numberPicker {
+    position: relative;
+    width: 100%;
+}
+
+.numberPickerToggle {
+    gap: 8px;
+}
+
+.numberPickerLabel {
+    font-size: 14px;
+}
+
+.numberPickerValue {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.numberPickerArrow {
+    font-size: 13px;
+}
+
+.numberPickerDropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    width: 100%;
+    min-width: 220px;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: white;
+    border: 1px solid #c5cce8;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.numberPickerHeading {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #536bb5;
+}
+
+.numberPickerGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.numberPickerOption {
+    min-height: 45px;
+    border: 1px solid #c5cce8;
+    border-radius: 6px;
+    background-color: #eff0ff;
+    color: #536bb5;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.numberPickerOption.selected {
+    background-color: #748ad8;
+    color: white;
+}
+
+/* Druckmenü */
+
+.printDropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    width: 230px;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: white;
+    border: 1px solid #c5cce8;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.printDropdown button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 4px 0;
+    border: none;
+    border-radius: 5px;
+    background-color: #eff0ff;
+    color: #536bb5;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Zurücksetzen-Button */
+
+.deleteButton {
+    display: block;
+    width: 90vw;
+    margin: 15px auto;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #eff0ff;
+    color: #536bb5;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Kleine Bildschirme */
+
+
+/* Schriftgrößen */
+
+@media screen and (max-width: 4500px) {
+    .numberTableRow,
+    .numberTableRow2 {
+        font-size: 18px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .numberTableRow,
+    .numberTableRow2 {
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 300px) {
+    .numberTableRow,
+    .numberTableRow2 {
+        font-size: 8px;
+    }
+}
+
+/* Mobile: Zehnerblöcke untereinander */
+
+@media screen and (max-width: 800px) {
+
+    .table {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .numberTableRow {
+        display: inline-flex;
+        flex: 0 0 auto;
+        width: 47vw;
+        height: 18vw;
+        max-height: 115px;
+
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-content: center;
+
+        margin: 0 auto;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .numberTableRow:nth-child(2n),
+    .numberTableRow:nth-child(2n-1) {
+        align-content: center;
+        padding: 0 !important;
+    }
+}
+
+
+/* Aufgabenbereich */
+
+.aufgabenContainer {
+    width: 90%;
+    max-width: 460px;
+    margin: 25px auto 35px;
+    padding: 22px 18px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    background: #f7f8ff;
+    border: 1px solid #dce2f5;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(50, 70, 120, 0.10);
+}
+
+.aufgabenTitel {
+    margin: 0;
+    color: #435b9e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.aufgabenRechnung {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: #303b55;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.malzeichen {
+    color: #748ad8;
+}
+
+.aufgabenRechnung input {
+    width: 95px;
+    height: 43px;
+    box-sizing: border-box;
+    padding: 5px 10px;
+
+    border: 2px solid #c5cce8;
+    border-radius: 8px;
+    background: white;
+
+    color: #435b9e;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+}
+
+.aufgabenRechnung input:focus {
+    border-color: #748ad8;
+    box-shadow: 0 0 0 3px rgba(116, 138, 216, 0.15);
+}
+
+.aufgabenButton {
+    min-width: 150px;
+    padding: 11px 22px;
+
+    border: none;
+    border-radius: 8px;
+    background: #748ad8;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.aufgabenButton:hover {
+    background: #536bb5;
+}
+
+.aufgabenErgebnis {
+    margin: 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: white;
+    color: #435b9e;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Handy */
+
+@media screen and (max-width: 400px) {
+    .aufgabenContainer {
+        width: 94%;
+        padding: 18px 10px;
+    }
+
+    .aufgabenRechnung {
+        gap: 7px;
+        font-size: 21px;
+    }
+
+    .aufgabenRechnung input {
+        width: 75px;
+        height: 40px;
+        font-size: 19px;
+    }
+}
+

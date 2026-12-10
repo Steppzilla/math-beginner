@@ -1,0 +1,198 @@
+/* Farbpalette Waldorf */
+.red {
+  background-color: red;
+}
+
+.hellrot {
+  background-color: #f53800;
+}
+
+.orange {
+  background-color: #ea8008;
+}
+
+.yellow {
+  background-color: #ffb700;
+}
+
+.lightyellow {
+  background-color: yellow;
+}
+
+.green {
+  background-color: green;
+}
+
+.lightgreen {
+  background-color: #42da0b;
+}
+
+.hellblau {
+  background-color: #1595f6;
+}
+
+.blue {
+  background-color: blue;
+}
+
+.lila {
+  background-color: #5810ee;
+}
+
+.rosa {
+  background-color: magenta;
+}
+
+.pink {
+  background-color: hotpink;
+}
+
+.braun {
+  background-color: saddlebrown;
+}
+
+.hellbraun {
+  background-color: #b06f22;
+}
+
+.grau {
+  background-color: #5b5b5b;
+}
+
+.hellgrau {
+  background-color: #8d8c8c;
+}
+
+/** Farbpalette Forest 6 farben: 3 brauntöne und 3 grüntöne - höhere Zahl bedeutet hellere Farbe **/
+
+.forest-brown1 {
+  background-color: #CB997E;
+
+}
+
+.forest-brown2 {
+  background-color: #DDBEA9;
+
+}
+
+.forste-brown3 {
+  background-color: #FFE8D6;
+
+}
+
+.forest-green1 {
+  background-color: #B7B7A4;
+
+}
+
+.forest-green2 {
+  background-color: #A5A58D;
+}
+
+.forest-green3 {
+  background-color: #6B705C;
+}
+
+/* Farbpalette lightForest 5 farben*/
+.lightforest-green1 {
+  background-color: #ccd5ae;
+
+}
+
+.lightforest-green2 {
+  background-color: #e9edc9;
+
+}
+
+.lightforest-yellow {
+  background-color: #fefae0;
+
+}
+
+.lightforest-brown2 {
+  background-color: #faedcd;
+
+}
+
+.lightforest-brown1 {
+  background-color: #d4a373;
+}
+
+
+/* Farbpalette Dark */
+
+.dark-yellow {
+  background-color: #664D00;
+}
+
+.dark-orange {
+  background-color: #6E2A0C;
+}
+
+.dark-red {
+  background-color: #691312;
+}
+
+.dark-pink {
+  background-color: #5d0933;
+}
+
+.dark-violet {
+  background-color: #291938;
+}
+
+.dark-blue {
+  background-color: #042d3a;
+}
+
+.dark-bluegreen {
+  background-color: #12403c;
+}
+
+.dark-green {
+  background-color: #475200;
+}
+
+/* Farbpalette Summer*/
+
+
+.summer-green1 {
+  background-color: #797d62;
+}
+.summer-green2 {
+  background-color: #9b9b7a;
+}
+.summer-green3 {
+  background-color: #baa587;
+}
+
+.summer-brown1 {
+  background-color: #d9ae94;
+}
+
+.summer-yellow1 {
+  background-color: #f1dca7;
+}
+
+.summer-yellow2 {
+  background-color: #ffcb69;
+}
+
+.summer-brown2 {
+  background-color: #e8ac65;
+}
+
+
+.summer-brown3 {
+  background-color: #d08c60;
+}
+
+
+.summer-brown4 {
+  background-color: #b58463;
+}
+
+.summer-brown5 {
+  background-color: #997b66;
+}
+

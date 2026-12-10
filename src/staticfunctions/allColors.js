@@ -1,43 +1,62 @@
-const orange0 = "FFAA33";
-const yellow0 = "FFD733";
-const yellowLight = "F9FF33";
-const greenLight = "ADFF33";
-const forestGreen = "0E9F4D";
-const seaBlue = "02D1CE";
-const lightBlue = "66CDFC";
-const blue = "2B40F4";
-const lila = "492BF4";
-const purple = "7C2BF4";
-const purpleLight = "B22BF4";
-const pink = "FF8EE4";
-const red = "F40007";
-const darkRed = "940610";
-const lightRed = "FA5421";
-const brown = "79493F";
-const brownYellow = "79663F";
-const grey = "9B9B9A";
-const lightblack = "3F3F37";
-const white="FFFFFF"
+/* Farbpalette Waldorf */
 
 export const allColors = [
-    red,
-    lightRed,
-    orange0,
-    yellow0,
-    yellowLight,
-    greenLight,
-    forestGreen,
-    seaBlue,
-    lightBlue,
-    blue,
-    lila,
-    purple,
-    purpleLight,
-    pink,
-    darkRed,
-    brown,
-    brownYellow,
-    grey,
-    lightblack,
-    white
+    'red',
+    'hellrot',
+    'orange',
+    'yellow',
+    'lightyellow',
+    'green',
+    'lightgreen',
+    'hellblau',
+    'blue',
+    'lila',
+    'rosa',
+    'pink',
+    'braun',
+    'hellbraun',
+    'grau',
+    'hellgrau',
+];
+
+export const forestColors = [
+    'forest-brown1',
+    'forest-brown2',
+    'forest-brown3',
+    'forest-green1',
+    'forest-green2',
+    'forest-green3'
+];
+
+
+export const lightforestColors = [
+    'lightforest-green1',
+    'lightforest-green2',
+    'lightforest-yellow',
+    'lightforest-brown2',
+    'lightforest-brown1',
+];
+
+export const darkColors = [
+    'dark-yellow',
+    'dark-orange',
+    'dark-red',
+    'dark-pink',
+    'dark-violet',
+    'dark-blue',
+    'dark-bluegreen',
+    'dark-green'
+];
+
+export const summerColors = [
+    'summer-green1',
+    'summer-green2',
+    'summer-green3',
+    'summer-brown1',
+    'summer-yellow1',
+    'summer-yellow2',
+    'summer-brown2',
+    'summer-brown3',
+    'summer-brown4',
+    'summer-brown5',
 ];

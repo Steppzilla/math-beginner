@@ -5,52 +5,118 @@
     margin-right:auto;
 }
 
+
 @media print {
-    .noprint {
-        display: none !important;
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    html, body, #root, .App {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        background: white !important;
     }
 
     .App {
-        display: flex;
+        display: block !important;
+        text-align: center;
+    }
+
+    /* Bedienelemente ausblenden */
+
+    .noprint,
+    .menu,
+    .buttonRow,
+    .buttonRowBottom,
+    .colorPicker,
+    .colorPickerContainer {
+        display: none !important;
+    }
+
+    /* Tabelle: zwei Zehnerblöcke nebeneinander */
+
+    .table {
+        display: grid !important;
+        grid-template-columns: 340px 340px;
+        column-gap: 24px;
+        row-gap: 18px;
         justify-content: center;
-        align-items: center;
+        width: 100%;
+        margin: 0 auto;
     }
 
-    .numberTableRow2 {
-        font-size: 38px !important;
-        justify-content: center !important;
-        margin-bottom: 20px!important;
-        max-width:100vw!important;
-    }
-
-    .numberBox2 {
-        margin: 0 !important;
-        padding: 0;
-        max-width:70px!important;
-        max-height:70px!important;
-        width: 70px !important;
-        height: 70px !important;
-        box-shadow: none!important;
-        border:2px black solid!important;
-    }
+    /* Einzelne Zehnerblöcke */
 
     .numberTableRow {
-        max-height:144px!important;
-        font-size: 36px !important;
-        justify-content: center !important;
-        width: 45vw;
+        display: inline-flex !important;
+        width: 340px !important;
         height: 144px !important;
-        margin-bottom:25px!important;
+        max-height: 144px !important;
+        font-size: 36px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 
-    .numberBox {
-        max-width:65px!important;
-        max-height:65px!important;
-        margin: 0 !important;
-        height: 65px !important;
-        width: 65px !important;
-        padding: 0;
-        box-shadow: none!important;
-        border:2px black solid!important;
+    /* Zahlenkreise */
+
+    .numberBox,
+    .numberBox2 {
+        width: 66px !important;
+        height: 66px !important;
+        max-width: 66px !important;
+        max-height: 66px !important;
+        border: 3px solid black !important;
+        border-radius: 50% !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        margin: 1px !important;
+        padding: 0 !important;
+        font-weight: bold;
+    }
+
+    /* Schablone: nur Kreise */
+
+    body.print-schablone .numberBox,
+    body.print-schablone .numberBox2 {
+        color: transparent !important;
+        background: white !important;
+        border: 3px solid black !important;
+    }
+
+    /* Schwarz-Weiß */
+
+    body.print-no-color .numberBox,
+    body.print-no-color .numberBox2 {
+        color: black !important;
+        background: white !important;
+        border: 3px solid black !important;
+    }
+
+    body.print-no-color .numberBox *,
+    body.print-no-color .numberBox2 * {
+        color: black !important;
+    }
+
+    /* Mit Hintergrundfarben */
+
+    body.print-color {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body.print-color .numberBox,
+    body.print-color .numberBox2 {
+        color: black !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
+

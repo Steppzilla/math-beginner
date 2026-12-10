@@ -4,36 +4,66 @@ import React, {useState} from "react";
 import ColorPaletteService from "../service/ColorPaletteService";
 
 export default function ColorPicker(
-    props:{
-        chosenColor:string,
-        setChosenColor : (col:string) => void,
+    props: {
+        chosenColor: string,
+        setChosenColor: (col: string, index: number) => void,
+        myColors: string[],
+        changeColor: (color: string, index: number) => void,
     }
-){
+) {
     const [showColor, setShowColor] = useState<boolean>(false)
-    const {myColors, addMyColor, deleteMyColors} = ColorPaletteService();
-    const addToActualColors = (col:string) => {
-        addMyColor(col)
-        setShowColor(false);
-    }
 
-    return(
+
+    const [chosenBoxIndex, setChosenBoxIndex] = useState<number>(0);
+
+
+    return (
         <>
-            <div className={"buttonRow noprint"}>
-                <button onClick={deleteMyColors}> Palette löschen</button>
-                <button onClick={() => setShowColor(true)}> Farbe hinzufügen</button>
-            </div>
-            {showColor &&
-                <div className={"colorPickerContainer"}>
-                    <ColorPickerItem
-                        setActualColor={addToActualColors}
-                        colors={allColors}
-                    />
+
+            {showColor && (
+                <div
+                    className="colorPickerOverlay"
+                    onClick={() => setShowColor(false)}
+                >
+                    <div
+                        className="colorPickerContainer"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="colorPickerPopupHeader">
+                            <div>
+                                <strong>Farbe auswählen</strong>
+                                <span>Malfläche {chosenBoxIndex + 1}</span>
+                            </div>
+
+                            <button
+                                type="button"
+                                className="colorPickerClose"
+                                onClick={() => setShowColor(false)}
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        <ColorPickerItem
+                            setActualColor={props.changeColor}
+                            setShowColor={setShowColor}
+                            setChosenBoxIndex={setChosenBoxIndex}
+                            chosenBoxIndex={chosenBoxIndex}
+                            colors={allColors}
+                            name={"farbpalette"}
+                        />
+                    </div>
                 </div>
-            }
+            )}
+
             <div>
                 <div className={"colorPicker noprint"}>
                     <ColorPickerItem setActualColor={props.setChosenColor}
-                                     colors={myColors}
+                                     setShowColor={setShowColor}
+                                     setChosenBoxIndex={setChosenBoxIndex}
+                                     chosenBoxIndex={chosenBoxIndex}
+                                     colors={props.myColors}
+                                     name={"menu"}
                     />
                 </div>
             </div>
