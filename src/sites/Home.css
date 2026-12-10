@@ -19,6 +19,15 @@
 }
 
 .table {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: center;
+    justify-items: center;
+    column-gap: 24px;
+    row-gap: 14px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .numberTableRow2 {
@@ -32,15 +41,15 @@
 
 .numberTableRow {
     display: inline-flex;
-    width: 47vw;
-    height: 18vw;
-    max-height: 115px;
+    width: 100%;
+    max-width: 340px;
+    height: 115px;
     justify-content: center;
-
     align-content: center;
     flex-direction: column;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 .numberTableRow:nth-child(13) {
@@ -336,33 +345,12 @@
 
     .table {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-        width: 100%;
-    }
-
-    .numberTableRow {
-        display: inline-flex;
-        flex: 0 0 auto;
-        width: 47vw;
-        height: 18vw;
-        max-height: 115px;
-
-        flex-direction: column;
-        flex-wrap: wrap;
+        flex-direction: row;
         justify-content: center;
-        align-content: center;
-
-        margin: 0 auto;
-        padding: 0 !important;
-        box-sizing: border-box;
-    }
-
-    .numberTableRow:nth-child(2n),
-    .numberTableRow:nth-child(2n-1) {
-        align-content: center;
-        padding: 0 !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
     }
 }
 
