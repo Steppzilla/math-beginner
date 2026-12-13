@@ -170,6 +170,32 @@ export default function Home() {
 
             <Aufgabe aktuelleReihe={reihenZahl} />
 
+            <div className="printSheets">
+
+                <div className="printSheet">
+                    <Table
+                        allItems={allItems}
+                        chosenColor={chosenColor}
+                        setColor={changeBoxColor}
+                        format={format}
+                        reihenZahl={reihenZahl}
+                        setReihenZahl={setReihenzahl}
+                    />
+                </div>
+
+                <div className="printSheet printSheetCopy">
+                    <Table
+                        allItems={allItems}
+                        chosenColor={chosenColor}
+                        setColor={changeBoxColor}
+                        format={format}
+                        reihenZahl={reihenZahl}
+                        setReihenZahl={setReihenzahl}
+                    />
+                </div>
+
+            </div>
+
         </>
     );
 }

@@ -16,7 +16,7 @@ export default function Table(props: TableProps) {
     return (
         <>
 
-            <div className={"table" }>
+            <div className={"table noprint" }>
                 {props.allItems
                     .map(
                         (row, r) =>

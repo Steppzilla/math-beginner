@@ -470,3 +470,165 @@
     }
 }
 
+/* NEW PRINT */
+
+
+/* =========================================
+   DRUCK: ZWEI IDENTISCHE A5-BLÄTTER AUF A4
+   ========================================= */
+
+.printSheets {
+    display: none;
+}
+
+.printSheetCopy {
+    display: none;
+}
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 8mm;
+    }
+
+    html, body, #root, .App {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        background: white !important;
+    }
+
+    .App {
+        display: block !important;
+        text-align: center;
+        transform: none !important;
+    }
+
+    /* Bedienelemente ausblenden */
+
+    .noprint,
+    .menu,
+    .buttonRow,
+    .buttonRowBottom,
+    .colorPicker,
+    .colorPickerContainer,
+    .aufgabenContainer {
+        display: none !important;
+    }
+
+    /* Zwei Tabellen nebeneinander */
+
+    .printSheets {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 0;
+        width: 100%;
+        align-items: start;
+        margin: 0;
+        padding: 20mm 0 0 0;
+    }
+
+    .printSheet {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        box-sizing: border-box;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .printSheetCopy {
+        display: block !important;
+    }
+
+    /* Tabelle verkleinern */
+    .printSheet .table {
+        display: grid !important;
+        grid-template-columns: repeat(2, 340px);
+        column-gap: 24px;
+        row-gap: 14px;
+
+        justify-content: start !important;
+        justify-items: center;
+
+        width: 704px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+
+        zoom: 0.65;
+        margin: 0 auto !important;
+    }
+
+    /* Zehnerblöcke */
+    .printSheet .numberTableRow {
+        display: inline-flex !important;
+        flex-direction: column !important;
+        flex-wrap: wrap !important;
+
+        width: 340px !important;
+        min-width: 340px !important;
+        height: 144px !important;
+        max-height: 144px !important;
+
+        justify-content: center !important;
+        align-content: center !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    /* Zahlenkreise */
+
+    .printSheet .numberBox,
+    .printSheet .numberBox2 {
+        flex: 0 0 66px !important;
+        width: 66px !important;
+        height: 66px !important;
+        box-sizing: border-box !important;
+        margin: 1px !important;
+    }
+
+    /* Schablone */
+
+    body.print-schablone .numberBox,
+    body.print-schablone .numberBox2 {
+        color: transparent !important;
+        background: white !important;
+        border: 2px solid black !important;
+    }
+
+    /* Schwarz-Weiß */
+
+    body.print-no-color .numberBox,
+    body.print-no-color .numberBox2 {
+        color: black !important;
+        background: white !important;
+        border: 2px solid black !important;
+    }
+
+    body.print-no-color .numberBox *,
+    body.print-no-color .numberBox2 * {
+        color: black !important;
+    }
+
+    /* Farbiger Ausdruck */
+
+    body.print-color {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body.print-color .numberBox,
+    body.print-color .numberBox2 {
+        color: black !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

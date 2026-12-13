@@ -10,9 +10,7 @@
 
     @page {
         size: A4 portrait;
-        margin-left: 10mm;
-        margin-top:3cm;
-        margin-right: 10mm;
+        margin: 10mm;
     }
 
     html, body, #root, .App {
@@ -25,6 +23,9 @@
     }
 
     .App {
+        position: relative !important;
+        top: 0 !important;
+        transform: none !important;
         display: block !important;
         text-align: center;
     }
@@ -38,19 +39,6 @@
     .colorPicker,
     .colorPickerContainer {
         display: none !important;
-    }
-
-    /* Tabelle: zwei Zehnerblöcke nebeneinander */
-
-    .table {
-        display: grid !important;
-        grid-template-columns: 340px 340px;
-        column-gap: 24px;
-        row-gap: 18px;
-        justify-content: center;
-        width: 100%;
-        min-height: 160mm;
-        margin: 0 auto;
     }
 
     /* Einzelne Zehnerblöcke */
@@ -121,5 +109,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
+
+
 }
 
